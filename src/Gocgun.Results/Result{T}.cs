@@ -26,6 +26,11 @@ public sealed class Result<T> : Result, IResultFactory<Result<T>>
     /// <param name="failure">The failure.</param>
     public static implicit operator Result<T>(Error failure) => FromError(failure);
 
+    /// <summary>Creates a successful result that carries <paramref name="item"/>.</summary>
+    /// <param name="item">Payload.</param>
+    /// <returns>A successful result.</returns>
+    public static Result<T> Success(T item) => new(item, null);
+
     /// <summary>Creates a successful result from <paramref name="item"/>.</summary>
     /// <param name="item">Payload.</param>
     /// <returns>A successful result.</returns>

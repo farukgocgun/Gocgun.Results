@@ -37,4 +37,7 @@ public enum ErrorType
 
     /// <summary>A required backing service or provider is not available or not configured. Status 503.</summary>
     ServiceUnavailable,
+
+    /// <summary>Operation failed for a reason the caller cannot correct. Status 500.</summary>
+    Unexpected,
 }
