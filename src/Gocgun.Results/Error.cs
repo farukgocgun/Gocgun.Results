@@ -134,6 +134,13 @@ public sealed record Error(
     public static Error ServiceUnavailable(string code, string message) =>
         new(code, message, ErrorType.ServiceUnavailable);
 
+    /// <summary>Operation failed for a reason the caller cannot correct.</summary>
+    /// <param name="code">Stable error code.</param>
+    /// <param name="message">Display message. Clients see it, so it must not carry exception text.</param>
+    /// <returns>An unexpected error.</returns>
+    public static Error Unexpected(string code, string message) =>
+        new(code, message, ErrorType.Unexpected);
+
     private static string RequireText(string value)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(value);

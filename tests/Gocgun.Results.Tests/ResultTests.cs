@@ -23,6 +23,18 @@ public sealed class ResultTests
         Assert.Equal(42, result.Item);
     }
 
+    /// <summary>The typed factory converts the item to the payload type, which an inferred <c>Result.Success(item)</c> does not.</summary>
+    [Fact]
+    public void Typed_success_converts_item_to_payload_type()
+    {
+        int[] rows = [1, 2];
+        var result = Result<IReadOnlyList<int>>.Success(rows);
+        Assert.IsType<Result<IReadOnlyList<int>>>(result);
+        Assert.True(result.IsSuccess);
+        Assert.Null(result.Error);
+        Assert.Same(rows, result.Item);
+    }
+
     /// <summary>Failure exposes the error and a default item.</summary>
     [Fact]
     public void Failure_HasError_AndDefaultItem()

@@ -23,6 +23,7 @@ public sealed class ErrorFactoryTests
         Assert.Equal(ErrorType.UnsupportedMediaType, Error.UnsupportedMediaType("InvalidThumbnail", "m").Type);
         Assert.Equal(ErrorType.RateLimited, Error.RateLimited("RateLimited", "m", metadata).Type);
         Assert.Equal(ErrorType.ServiceUnavailable, Error.ServiceUnavailable("Ai.ProviderNotConfigured", "m").Type);
-        Assert.Equal(11, Enum.GetValues<ErrorType>().Length);
+        Assert.Equal(ErrorType.Unexpected, Error.Unexpected("Reports.RenderFailed", "m").Type);
+        Assert.Equal(12, Enum.GetValues<ErrorType>().Length);
     }
 }

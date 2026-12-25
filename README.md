@@ -5,9 +5,10 @@
 Application result types for success and failure.
 
 - `Result` has no payload. Success is HTTP 204 at the edge; this package does not reference HTTP.
-- `Result<T>` carries `Item`. Failure leaves `Item` at its default and sets `Error`.
+- `Result<T>` carries `Item`. `Result<T>.Success(item)` states the payload type; `Result.Success(item)` infers it. Failure leaves `Item` at its default and sets `Error`.
 - `ResultPaginated<T>` carries `Item` and optional `Total`. No next cursor or has-more flag: the client sends the last row's key as the cursor and stops when a page is shorter than its limit.
 - `Error` carries `Code`, `Message`, `ErrorType`, optional field `Details`, and optional `Metadata`.
+- `ErrorType.Unexpected` is a failure the caller cannot correct. Its `Message` is display text; keep exception text in the log.
 - `ResultFactory.Failure<TResponse>` builds a failed result without reflection.
 
 No ASP.NET Core types. No Entity Framework types. License: MIT (`LICENSE`).
